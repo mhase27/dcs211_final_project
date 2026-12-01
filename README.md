@@ -47,7 +47,7 @@ All packages and their exact versions are listed in `requirements.txt`.
 
 ## Source Data
 - **[The Complete Pokemon Dataset](https://www.kaggle.com/datasets/rounakbanik/pokemon)** by Rounak Banik (Kaggle, CC0 Public Domain): 801 Pokémon from Generations 1 to 7, with 41 attributes such as stats, types, height, weight, capture rate, gender ratio, Generation, and legendary status.
-- **[PokéAPI](https://pokeapi.co/)**: a free API with data on all Pokémon (including newer generations), used to obtain the default-form stats, types, height and weight of each Pokémon, that were then used for data cleansing.
+- **[PokéAPI](https://pokeapi.co/)**: a free API with data on all Pokémon (including newer Generations), used to obtain the default-form stats, types, height and weight of each Pokémon, that were used for data cleansing.
 
 ## Data Acquisition
 The Kaggle dataset was downloaded manually. The PokéAPI data was collected with `fetch_pokeapi.py`, which requests each Pokémon's data and saves it as `data/pokeapi.csv`. Since this file is already included, the script does not need to be run again; this also follows PokéAPI's request to cache data instead of downloading it repeatedly.
@@ -78,9 +78,9 @@ The notebook is organized into seven sections: data collection and exploration (
 
 ![Distribution of total base stats by legendary status](figures/04_base_total_histogram.png)
 
-**Hypothesis tests:** All three null hypotheses were rejected at α = 0.05: legendaries have significantly higher total stats (Welch's t-test), and legendary status is associated with both Generation and genderlessness (chi-square tests).
+**Hypothesis tests:** All three null hypotheses were rejected at $\alpha = 0.05$: legendaries have significantly higher total stats (Welch's t-test), and legendary status is associated with both Generation and genderlessness (chi-square tests).
 
-**Machine learning:** Three feature sets were compared with 5-fold cross-validation using the F1 score. Adding the 18 type columns made the model much worse, so the final model is a kNN classifier (k = 5) using total stats, genderlessness and capture rate:
+**Machine learning:** Three feature sets were compared with 5-fold cross-validation using the F1 score. Adding the 18 type columns made the model much worse, so the final model is a kNN classifier (k = 5) using total stats, genderlessness and capture rate. The final model had the following performance:
 
 | Metric | Test set |
 |---|---|
@@ -93,16 +93,15 @@ The notebook is organized into seven sections: data collection and exploration (
 
 # Future Work
 - Use the PokéAPI script to test the model on legendaries from newer Generations.
-- Use clustering (such as k-means) on the legendaries to see whether stats alone separate subgroups like mythicals and Ultra Beasts.
+- Use k-means clustering on the legendaries to see whether stats alone separate subgroups like mythicals and Ultra Beasts.
 - Replace the single legendary label with more specific labels (legendary, mythical, Ultra Beast).
-- Try other models, such as logistic regression or decision trees, which might handle the type columns better.
+- Try other models which might handle the type columns better.
 
 # Acknowledgments/References
 - Dataset: Rounak Banik, [The Complete Pokemon Dataset](https://www.kaggle.com/datasets/rounakbanik/pokemon), Kaggle (CC0 Public Domain)
 - [PokéAPI](https://pokeapi.co/) for default-form Pokémon data
 - [Bulbapedia](https://bulbapedia.bulbagarden.net/) and the [Pokémon Wiki](https://pokemon.fandom.com/) for verifying Pokémon forms and details
 - [GitHub](https://github.com/pragyy/datascience-readme-template/blob/main/README.md) for a README template.
-- AI use: Claude (Anthropic) was used as a tutor for explanations, debugging help, and feedback on code and writing; details are documented in the project's AI-use notes. <!-- check: matches your syllabus documentation -->
 
 # License
 The Kaggle dataset is released under CC0 (Public Domain). PokéAPI data is freely available; see [PokéAPI](https://pokeapi.co/) for its terms of use.
